@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block content %}
+<!-- main section -->
+
+<div class="container-fluid p-3">
+    <div class="card">
+        <div class="card-body">
+            
+            <div class="d-flex justify-content-around">
+                <div>
+                    <h4 class="card-title"> مشخصات شخص های مستحق</h4>
+                    <h5>نام  : {{persone_obj.first_name}}</h5>
+                    <h5>تخلص :  {{persone_obj.last_name}}</h5>
+                    <h5> ولد : {{persone_obj.father_name}}</h5>
+                    <h5>ولدیت : {{persone_obj.grandfather}}</h5>
+                    <h5>تذکره : {{persone_obj.national_id}}</h5>
+                    <h5>شماره تماس : {{persone_obj.last_name}}</h5>
+                    <h5>شماره : {{persone_obj.id}} </h5>
+                    <th> سکونت اصلی </th>
+                    <p class="card-text">
+                        ولایت : {{persone_obj.main_habitation.province}}, ولسوالی : {{persone_obj.main_habitation.district}},  قریه : {{persone_obj.main_habitation.vallige }}
+                    </p>
+                    <th> سکونت فعلی </th>
+                    <p>
+                        ولایت : {{persone_obj.current_habitation.province}}, ولسوالی : {{persone_obj.current_habitation.district}},  قریه : {{persone_obj.current_habitation.vallige }}
+                    </p>
+                    <h5>تاریخ : {{persone_obj.date}}  </h5>
+                    <h5>درخواست {{persone_obj.promotion_price_number.count}}  نوع ارتقاء کردند که ضرورت دارند. به شما ارسال شد.لطفا کمک کنید. </h5>
+                    
+                </div>
+                <div class="">
+                    <img class="img-fluid" src="{{persone_obj.image}}" alt="" width="460" height="345">
+                </div>
+        </div>
+    </div>
+
+    </div>
+  </div>
+  <div class="container-fluid p-3">
+    <form action="{% url 'hod:persone_promotion_save' %}" method="POST">
+        {% csrf_token %}
+
+        <div class="card">
+            <div class="card-header">
+                <h4 class="card-title"> لطفا فورم را خانه پوری کنید.</h4>
+            </div>
+            <div class="card-body">
+                {% for i in persone_obj.promotion_price_number.all %}
+                <div class="d-flex">
+                    <div class="input-group m-2">
+                        <span class="input-group-text">نام مواد</span>
+                        <input value="{{i.promotion.name}}" class="form-control" disabled >
+                        <input name="promotion[]"  type="hidden" value="{{i.id}}" class="form-control">
+                        
+                    </div>
+                    <div class="input-group m-2">
+                        <span class="input-group-text"> قیمت</span>
+                        <input type="text" required name="price[]"  placeholder="لطفا قیمت جنس را وارید کنید." class="form-control">
+                    </div>
+                    <div class="input-group m-2">
+                        <span class="input-group-text"> تعداد   </span>
+                        <input type="text" required name="number[]"  placeholder="لطفا تعداد جنس را وارید کنید." class="form-control">
+                    </div>
+                </div>
+                {% endfor %}
+
+            </div>
+            <div class="card-footer">
+                <input type="hidden" name="persone_id" value="{{persone_obj.id}}">
+                <input type="submit" class="form-control btn-outline-primary mt-2 " value="ثبت">
+            </div>
+        </div>
+    </form>
+
+
+  </div>
+
+{% endblock content %}
+
+{% block custom_js %}
+
+{% endblock custom_js %}
+

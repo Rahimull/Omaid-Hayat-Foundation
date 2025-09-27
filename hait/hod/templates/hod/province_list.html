@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid mt-3 mb-3">
+    <div class="card">
+        <div class="card-header">
+            <div class="d-flex">
+                <div class="ml-auto">
+                    <h3 class="card-title mt-2">  اضافه کردن ولایت  </h3>
+                </div>
+                <div class="">
+                    <ul class="nav">
+                        <li class="nav-item  m-1">
+                            <a class="nav-link" href="{% url 'hod:province' %}"> اضافه کردن ولایت جدید </a>
+                        </li>
+                        <li class="nav-item  m-1">
+                            <a class="nav-link" href="{% url 'hod:province_list' %}">لیست ولایت ها </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+         
+            
+            <table class="table table-hover table-striped">
+                <thead>
+                    <tr style="height:10px;">
+                        <th>شماره</th>
+                        <th>ولایت</th>
+                        <th>عمل</th>
+                        
+                      </tr>
+                </thead>
+                <tbody>
+                    {% for i  in province %}
+                  <tr>
+                    <td>{{i.id}}</td>
+                    <td>{{i.province}}</td>
+                    <td style="width:250px;">
+                        <a  class="alert" href="province_edit/{{i.id}}">ویرایش</a>
+                        <a  class="alert" onclick="province_delete({{i.id}})" href="#">حذف</a>
+                    </td>
+                    
+                  </tr>
+                  
+                  {% endfor %}
+                  
+                </tbody>
+                
+                  
+               
+              </table> 
+         
+        <div class="card-footer">
+           
+        </div>    
+    </div>
+    
+</div>
+
+
+{% endblock content %}
+{% block custom_js %}
+<script>
+    function province_delete(id){
+        var confirmationButton = confirm(" ایا شما مطمين هستین!!!")
+        if(confirmationButton){
+          var province_id = id
+          $.ajax({
+            url:'{% url "hod:province_delete" %}',
+            type:'POST',
+            data:{province_id:province_id}
+          })
+        .done(function(response){
+            alert(response);
+            location.reload()
+        })
+        .fail(function(){
+            alert("متاءسفانا با سرور اطالاعات ارسال نشد.")
+        }); 
+    }
+}
+
+</script>
+{% endblock custom_js %}
+

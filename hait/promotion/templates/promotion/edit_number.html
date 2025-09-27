@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <div class="d-flex">
+                <div class="">
+                    <ul class="nav">
+                        <li class="nav-item  m-1">
+                            <a class="nav-link" href="{% url 'promotion:number_list' %}"> لیست تعداد جنس ها  </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+         
+         
+        <div class="card-body">
+            <form method="post" action="{% url 'promotion:edit_number_save' %}">
+                {% csrf_token %}
+                <input type="number" value="{{number.number}}" name="number" class="form-control m-2" placeholder="وزن جدید را وارد کنید.">
+                <input type="hidden" value="{{number.id}}" name="id" class="form-control m-2" placeholder="وزن جدید را وارد کنید.">
+                <button class="btn btn-outline-primary form-control m-2" type="submit">ویرایش کردن</button>
+            </form>
+
+           
+            
+            
+        </div>
+        <div class="card-footer">
+            <div class="form-group">
+                {% if messages %}
+                  {% for message in messages %}
+                  {% if message.tags == "error" %}
+                  <div class="btn btn-danger form-control" style="margin-top:10px;">{{ message }}</div>
+                  {% endif %}
+                   {% if message.tags == "success" %}
+                  <div class="btn btn-success form-control" style="margin-top:10px;">{{ message }}</div>
+                  {% endif %}
+      
+                  {% endfor %}
+                {% endif%}
+      
+                </div>
+        </div>    
+    </div>
+    
+</div>
+
+
+{% endblock content %}

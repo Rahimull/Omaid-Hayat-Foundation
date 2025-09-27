@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid mb-3 mt-3">
+    <div class="card">
+        <div class="card-header">
+            <div class="d-flex">
+                <div class="ml-auto">
+                    <h3 class="card-title mt-2">  اضافه کردن ولسوالی </h3>
+                </div>
+                <div class="">
+                    <ul class="nav">
+                        <li class="nav-item  m-1">
+                            <a class="nav-link" href="{% url 'hod:district' %}"> اضافه کردن ولسوالی جدید </a>
+                        </li>
+                        <li class="nav-item  m-1">
+                            <a class="nav-link" href="{% url 'hod:district_list' %}">لیست ولسوالی ها </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+         
+            
+            <table class="table table-hover table-striped">
+                <thead>
+                    <tr style="height:10px;">
+                        <th>شماره</th>
+                        <th>ولسوالی</th>
+                        <th>ولایت</th>
+                        <th>عمل</th>
+                        
+                      </tr>
+                </thead>
+                <tbody>
+                    {% for i  in district %}
+                  <tr>
+                    <td>{{i.id}}</td>
+                    <td>{{i.district}}</td>
+                    <td>{{i.province.province}}</td>
+                    <td style="width:250px;">
+                        <a  class="alert" href="district_edit/{{i.id}}">ویرایش</a>
+                        <a  class="alert" onclick="district_delete({{i.id}})" href="#">حذف</a>
+                    </td>
+                    
+                  </tr>
+                  
+                  {% endfor %}
+                  
+                </tbody>
+                
+                  
+               
+              </table> 
+         
+        <div class="card-footer">
+           
+        </div>    
+    </div>
+    
+</div>
+
+
+{% endblock content %}
+{% block custom_js %}
+<script>
+    function district_delete(id){
+        var confirmationButton = confirm(" ایا شما مطمين هستین!!!")
+        if(confirmationButton){
+          var district_id = id
+          $.ajax({
+            url:'{% url "hod:district_delete" %}',
+            type:'POST',
+            data:{district_id:district_id}
+          })
+        .done(function(response){
+            alert(response)
+            location.reload()
+        })
+        .fail(function(){
+            alert("متاءسفانا با سرور اطالاعات ارسال نشد.")
+        }); 
+    }
+}
+
+</script>
+{% endblock custom_js %}
+

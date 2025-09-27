@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container-fluid ">
+    <div class="card m-3">
+        <div class="card-header">
+            <div class="d-flex">
+                <div class="ml-auto">
+                    <h4 class="card-title">صفحه ثبت تاسیسات جدید</h4>
+                </div>
+                <div class="">
+                    <ul class="nav">
+                        <li class="nav-item  m-1">
+                            <a class="nav-link" href="{% url 'publicwork:publicwork' %}">اضافه کردن تاسیسات</a>
+                        </li>
+                        <li class="nav-item  m-1">
+                            <a class="nav-link" href="{% url 'publicwork:publicwork_list' %}">لیست  تایسسات </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+         
+        <div class="card-body">
+            <form method="POST" action="{% url 'publicwork:new_publicwork' %}">
+                {% csrf_token %}
+                <div class="d-flex mb-2">
+                    <span class="input-group-text font-weight-bold"> لطفا تاسیسات جدید را وارید کنید.</span>
+                    <input type="text" required class=" form-control" name="name" placeholder="نام جنس جدید را وارد کنید.">
+                </div>
+                <button class="btn btn-outline-primary form-control mb-2" type="submit">ذخیره کردن</button>
+            </form>
+
+           
+            
+            
+        </div>
+        <div class="card-footer">
+            <div class="form-group">
+                {% if messages %}
+                  {% for message in messages %}
+                  {% if message.tags == "error" %}
+                  <div class="btn btn-danger form-control" style="margin-top:10px;">{{ message }}</div>
+                  {% endif %}
+                   {% if message.tags == "success" %}
+                  <div class="btn btn-success form-control" style="margin-top:10px;">{{ message }}</div>
+                  {% endif %}
+      
+                  {% endfor %}
+                {% endif%}
+      
+                </div>
+        </div>    
+    </div>
+    
+</div>
+
+
+{% endblock content %}

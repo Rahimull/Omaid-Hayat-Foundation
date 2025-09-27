@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{{id}}
+<div class="container">
+    <div class="card">
+        <div class="card-header">
+            <div class="d-flex">
+                <div class="ml-auto">
+                    <h3 class="card-title mt-2"> غذای جدید </h3>
+                </div>
+                <div class="">
+                    <ul class="nav">
+                        <li class="nav-item  m-1">
+                            <a class="nav-link" href="{% url 'foodsection:new_food' %}">اضافه کردن غذا </a>
+                        </li>
+                        <li class="nav-item  m-1">
+                            <a class="nav-link" href="{% url 'foodsection:food_list' %}">لیست مواد خوراکی </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+         
+        <div class="card-body">
+            <form method="POST" action="{% url 'foodsection:food_edit_save' %}">
+                {% csrf_token %}
+                <div class="input-group m-2">
+                    <span class="input-group-text font-weight-bold"> لطفا تعداد مواد را وارید کنید.</span>
+                    <input type="text" required name="name" value="{{food.name}}" class="form-control" placeholder="غذای جدید را وارد کنید.">
+                    <input type="hidden" required name="id" value="{{food.id}}" class="form-control" placeholder="غذای جدید را وارد کنید.">
+
+                </div>
+                <div class="input-group m-2">
+                    <span class="input-group-text font-weight-bold"> لطفا تعداد مواد را وارید کنید.</span>  
+                    <select class="form-control" name="pricee">
+                        {% for i in price %}
+                        <option value="{{i.id}}" {% if food.food_price.id == i.id %} selected {% endif %}>{{i.price}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="input-group m-2">
+                    <span class="input-group-text font-weight-bold"> لطفا وزن بر اساس کیلو مواد را وارید کنید.</span>
+                    <select class="form-control" name="width">
+                        {% for i in width %}
+                        <option value="{{i.id}}" {% if food.food_width.id == i.id %} selected {% endif %}> {{i.width}} </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="input-group m-2">
+                    <span class="input-group-text font-weight-bold"> لطفا وزن بر اساس کیلو مواد را وارید کنید.</span>
+                    <select class="form-control" name="persone[]" multiple>
+                        {% for i in persone %}
+                        <option value="{{i.id}}" {% for j in food.persone.all %} {% if j.id == i.id %} selected {% endif %}{% endfor %}>{{i.id}} &nbsp اسم : {{i.first_name}}, &nbsp تخلص : {{i.last_name}}, &nbsp ولد : {{i.father_name}}, &nbsp ولدیت : {{i.grandfather}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            
+                <button class="btn btn-outline-primary form-control m-2" type="submit">ذخیره کردن</button>
+            </form>
+
+           
+            
+            
+        </div>
+        <div class="card-footer">
+            <div class="form-group">
+                {% if messages %}
+                  {% for message in messages %}
+                  {% if message.tags == "error" %}
+                  <div class="btn btn-danger form-control" style="margin-top:10px;">{{ message }}</div>
+                  {% endif %}
+                   {% if message.tags == "success" %}
+                  <div class="btn btn-success form-control" style="margin-top:10px;">{{ message }}</div>
+                  {% endif %}
+      
+                  {% endfor %}
+                {% endif%}
+      
+                </div>
+        </div>    
+    </div>
+    
+</div>
+
+
+{% endblock content %}

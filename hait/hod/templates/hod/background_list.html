@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    
+    <div class="card-body">
+        <div class="menu-box">
+            <div class="container-fluid">
+              <div class="row">
+                <div class="col-lg-12">
+                  <div class="heading-title text-center">
+                    <h2>Special Menu</h2>
+                    <p>Lorem Ipsum is simply dummy text of the printing and typesetting</p>
+                  </div>
+                </div>
+              </div>
+               
+              <div class="row d-flex justify-content-center">
+                {% for i in  background %}
+                <div class="d-flex">
+                  <div class="gallery-single fix">
+                    <img src="{{i.iamge}}" class="img-fluid" alt="Image">
+                    <div class="why-text">
+                      <h4>{{i.name}}</h4>
+                      <p>{{i.description}}<p>
+                      <h5> {{i.date}}</h5>
+                    </div>
+                  </div>
+                </div>
+                {% endfor %} 
+              </div>
+            </div>
+          </div>
+    </div>
+    {% if persone.has_other_pages %}
+    <div class="container card-footer">
+        <div class="col d-flex justify-content-center">
+            <nav aria-label="Page navigation example">
+              <ul class="pagination">
+                {% if persone.has_previous %}
+                <li class="page-item">
+                  <a class="page-link" aria-label="Privious" href="?page={{persone.previous_page_number}}">
+                    قبلی
+                  </a>
+                </li>
+                {% endif %}
+                {% for i in persone.paginator.page_range %}
+                {% if persone.number == i %}
+                <li class="page-item active"><a class="page-link" href="?page={{i}}">{{i}}</a></li>
+                {% else %}
+                <li class="page-item "><a class="page-link" href="?page={{i}}">{{i}}</a></li>
+                {% endif %}
+                
+                {% endfor %}
+                
+                {% if persone.has_next %}
+                <li class="page-item">
+                  <a class="page-link" href="?page={{persone.next_page_number}}">
+                   بعدی 
+                  </a>
+                </li>
+                {% endif %}
+              </ul>
+      
+            </nav>
+          </div>
+        
+    </div>
+    {% endif %}
+</div>
+
+
+    
+        
+{% endblock content %}
+{% block custom_js %}
+<!-- برای حذف کردن است -->
+<script>
+    function persone_delete(id){
+        var confirmationButton = confirm(" ایا شما مطمين هستین!!!")
+        if(confirmationButton){
+          var persone_id = id
+          $.ajax({
+            url:'{% url "hod:persone_delete" %}',
+            type:'POST',
+            data:{persone_id:persone_id}
+          })
+        .done(function(response){
+            alert(response)
+            location.reload()
+        })
+        .fail(function(){
+            alert("متاءسفانا با سرور اطالاعات ارسال نشد.")
+        }); 
+    }
+}
+
+</script>
+<!--  برای جستجو کردن است.  -->
+<script>
+$(document).ready(function(){
+    $("#myInput").on("keyup", function() {
+        mydiv.innerHTML = "";
+        var search = $(this).val();
+
+        $.ajax({
+            url : '{% url 'hod:persone_search' %}',
+            type : 'post',
+            data : {search:search}
+        })
+        .done(function(response){
+            if(response != ""){
+                var data = $('#mydiv');
+                var data_div = ''
+                var search_list = JSON.parse(response);
+                console.log(search_list);
+                var i = 0;
+                for(i in search_list){ 
+                    var id = search_list[i]['id'];
+                    console.log(search_list[i]['father_name'])
+                    data_div += `<div class='d-flex' style="height: 369px; width:290px;">
+                        <div class='blog-box-inner' >
+                            <div class='blog-img-box'>
+                                <img id="imgg" class="img-fluid" src="${search_list[i]['image']}" alt="IMAGE">
+                            </div>
+                            <div class='blog-detail' >
+                                
+                                <ul id="ull">
+                                    <li>${search_list[i]['first_name']}</li>
+                                    <li>${ search_list[i]['last_name'] }</li>
+                                    <li>${ search_list[i]['father_name'] }</li>
+                                    <li>${search_list[i]['id']}</li>
+                                    <li>${search_list[i]['phone']}</li>
+                                    <li>${search_list[i]['date']}</li>
+                                    <li>${search_list[i]['code']}</li>
+                                </ul>
+                                <a class="btn btn-lg btn-circle btn-outline-new-white" href="every_persone/${search_list[i]['id']}">Read More</a>
+                            </div>
+                        </div>
+                        
+                    </div>`
+                    
+
+                }
+                $('#mydiv').html(data_div);
+            }
+            
+        })
+        .fail(function(){
+            console.log('هیچ موردی پیدا نشد.')
+        })
+    
+    });
+});
+</script>
+{% endblock custom_js %}
+

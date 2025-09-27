@@ -1,0 +1,181 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card">
+    <div class="form-group">
+        {% if messages %}
+          {% for message in messages %}
+          {% if message.tags == "error" %}
+          <div class="btn btn-danger form-control" style="margin-top:10px;">{{ message }}</div>
+          {% endif %}
+           {% if message.tags == "success" %}
+          <div class="btn form-control" style="margin-top:10px;">{{ message }}</div>
+          {% endif %}
+
+          {% endfor %}
+        {% endif%}
+
+    </div>
+    <div class="blog-box">
+        
+        <div class="container-fluid">
+            <div class="card-header">
+                <div class="d-flex">
+                    <div class="ml-auto">
+                        <h4>لیست اشخاص ثبت شده </h4>
+                    </div>
+                    <div class="d-flex">
+                        <input class="form-control me-2" id="myInput" type="search" placeholder="جستجو" aria-label="Search">
+                    </div>
+                </div>
+            </div>
+            <div class="row d-flex justify-content-center card-body" id="mydiv">
+                {% for i in persone %}
+                <div class="d-flex" >
+                   
+                    <div class="blog-box-inner" >
+                        <div class="blog-img-box" >
+                            <img id="imgg" class="img-fluid" src="{{ i.image }}" alt="">
+                        </div>
+                        <div class="blog-detail">
+                            
+                            <ul id="ull">
+                                <li>{{ i.first_name }}</li>
+                                <li>{{ i.last_name }}</li>
+                                <li>{{ i.father_name }}</li>
+                                <li>{{i.id}}</li>
+                                <li>{{i.phone}}</li>
+                                <li>{{i.date}}</li>
+                                <li>{% if i.code == '1' %} مواد خوراکی   {% elif i.code == '2' %} مواد پوشاکی {% elif i.code == '3' %} تاسیسات  {% else %} ارتقاء ظرفیت {% endif %}</li>
+                            </ul>
+                            <a class="btn btn-lg btn-circle btn-outline-new-white" href="every_persone/{{i.id}}">Read More</a>
+                        </div>
+                    </div>
+                    
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% if persone.has_other_pages %}
+    <div class="container card-footer">
+        <div class="col d-flex justify-content-center">
+            <nav aria-label="Page navigation example">
+              <ul class="pagination">
+                {% if persone.has_previous %}
+                <li class="page-item">
+                  <a class="page-link" aria-label="Privious" href="?page={{persone.previous_page_number}}">
+                    قبلی
+                  </a>
+                </li>
+                {% endif %}
+                {% for i in persone.paginator.page_range %}
+                {% if persone.number == i %}
+                <li class="page-item active"><a class="page-link" href="?page={{i}}">{{i}}</a></li>
+                {% else %}
+                <li class="page-item "><a class="page-link" href="?page={{i}}">{{i}}</a></li>
+                {% endif %}
+                
+                {% endfor %}
+                
+                {% if persone.has_next %}
+                <li class="page-item">
+                  <a class="page-link" href="?page={{persone.next_page_number}}">
+                   بعدی 
+                  </a>
+                </li>
+                {% endif %}
+              </ul>
+      
+            </nav>
+          </div>
+        
+    </div>
+    {% endif %}
+</div>
+
+
+    
+        
+{% endblock content %}
+{% block custom_js %}
+<!-- برای حذف کردن است -->
+<script>
+    function persone_delete(id){
+        var confirmationButton = confirm(" ایا شما مطمين هستین!!!")
+        if(confirmationButton){
+          var persone_id = id
+          $.ajax({
+            url:'{% url "hod:persone_delete" %}',
+            type:'POST',
+            data:{persone_id:persone_id}
+          })
+        .done(function(response){
+            alert(response)
+            location.reload()
+        })
+        .fail(function(){
+            alert("متاءسفانا با سرور اطالاعات ارسال نشد.")
+        }); 
+    }
+}
+
+</script>
+<!--  برای جستجو کردن است.  -->
+<script>
+$(document).ready(function(){
+    $("#myInput").on("keyup", function() {
+        mydiv.innerHTML = "";
+        var search = $(this).val();
+
+        $.ajax({
+            url : '{% url 'hod:persone_search' %}',
+            type : 'post',
+            data : {search:search}
+        })
+        .done(function(response){
+            if(response != ""){
+                var data = $('#mydiv');
+                var data_div = ''
+                var search_list = JSON.parse(response);
+                console.log(search_list);
+                var i = 0;
+                for(i in search_list){ 
+                    var id = search_list[i]['id'];
+                    console.log(search_list[i]['father_name'])
+                    data_div += `<div class='d-flex' style="height: 369px; width:290px;">
+                        <div class='blog-box-inner' >
+                            <div class='blog-img-box'>
+                                <img id="imgg" class="img-fluid" src="${search_list[i]['image']}" alt="IMAGE">
+                            </div>
+                            <div class='blog-detail' >
+                                
+                                <ul id="ull">
+                                    <li>${search_list[i]['first_name']}</li>
+                                    <li>${ search_list[i]['last_name'] }</li>
+                                    <li>${ search_list[i]['father_name'] }</li>
+                                    <li>${search_list[i]['id']}</li>
+                                    <li>${search_list[i]['phone']}</li>
+                                    <li>${search_list[i]['date']}</li>
+                                    <li>${search_list[i]['code']}</li>
+                                </ul>
+                                <a class="btn btn-lg btn-circle btn-outline-new-white" href="every_persone/${search_list[i]['id']}">Read More</a>
+                            </div>
+                        </div>
+                        
+                    </div>`
+                    
+
+                }
+                $('#mydiv').html(data_div);
+            }
+            
+        })
+        .fail(function(){
+            console.log('هیچ موردی پیدا نشد.')
+        })
+    
+    });
+});
+</script>
+{% endblock custom_js %}
+

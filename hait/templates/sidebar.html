@@ -1,0 +1,120 @@
+{% load static %}
+<nav id="sidebar">
+    <div class="sidebar-header">
+        <img src="{% static 'dist/4CE6gc01 2.svg' %}"  alt="لوگو بنیاد خیریه امید حیات" width="200" height="150" alt="">
+    </div>
+
+    <ul class="list-unstyled components">
+        <p style="font-size:1.8em;"><strong>بخش های عمده</strong></p>
+        <li class="nav-item menu-open">
+            <a href="#homeSubmenu" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">بخش خوراک </a>
+                {% url 'foodsection:food' as food %}
+                {% url 'foodsection:food_list' as food_list %}
+            <ul class="collapse list-unstyled {% if request.path == food or request.path == food_list %} show {% endif %}" id="homeSubmenu">
+                <li class="{% if request.path == food %} active {% endif %}"> <a href="{% url 'foodsection:food' %}">اضافه کرد مواد جدید </a></li>
+                <li class="{% if request.path == food_list %} active {% endif %}"> <a href="{% url 'foodsection:food_list' %}">لیست مواد توزیع شده</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="#clothing" data-toggle="collapse" aria-expanded="fase" class="dropdown-toggle">بخش پوشاک</a>
+            {% url 'clothingsection:clothing' as clothing %}
+            {% url 'clothingsection:clothing_list' as clothing_list %}
+            <ul class="collapse list-unstyled {% if request.path == clothing or  request.path == clothing_list %} show {% endif %}" id="clothing">
+                <li class="{% if request.path == clothing %} active {% endif %}"> <a href="{% url 'clothingsection:clothing' %}">اضافه کردن پوشاک توزیع شده </a></li>
+                <li class="{% if request.path == clothing_list %} active {% endif %}"> <a href="{% url 'clothingsection:clothing_list' %}">لیست پوشاک توزیع شده</a></li>
+              </ul>
+        </li>
+        <li>
+          {% url 'publicwork:publicwork' as publicwork %}
+          {% url 'publicwork:publicwork_list' as publicwork_list %}
+          <a href="#publicwork" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">بخش تاسیسات</a>
+          <ul class="collapse list-unstyled {% if request.path == publicwork or request.path == publicwork_list %} show {% endif %}" id="publicwork">
+              <li class="{% if request.path == publicwork  %} active {% endif %}"><a href="{% url 'publicwork:publicwork' %}" >اضافه کردن تاسیسات جدید </a></li>
+              <li class="{% if request.path == publicwork_list %} active {% endif %}"><a href="{% url 'publicwork:publicwork_list' %}" >لیست تاسیسات</a></li>
+          </ul>
+        </li>
+        <li>
+          {% url 'promotion:promotion' as promotion %}
+          {% url 'promotion:promotion_list' as promotion_list %}
+          <a href="#promotion" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">بخش ارتقاء ظرفیت</a>
+          <ul class="collapse list-unstyled {% if request.path == promotion or request.path == promotion_list %} show {% endif %}" id="promotion">
+              <li class="{% if request.path == promotion  %} active {% endif %}"><a href="{% url 'promotion:promotion' %}" >اضافه کردن ارتقاء جدید </a></li>
+              <li class="{% if request.path == promotion_list  %} active {% endif %}"><a href="{% url 'promotion:promotion_list' %}" >لیست ارتقاء ظرفیت</a></li>
+            </ul>
+        </li>
+        <li>
+            <a href="#province" data-toggle="collapse" aria-expanded="false" class="dropdown-toggle">
+                ولایت ها
+            </a>
+            {% url 'hod:province' as province %}
+            {% url 'hod:district' as district %}
+            {% url 'hod:province_list' as province_list %}
+            {% url 'hod:district_list' as district_list %}
+            <ul class="collapse list-unstyled {% if request.path == province or request.path == province_list or request.path == district or request.path == district_list %} show {% endif %}" id="province">
+              <li class="{% if request.path == province or request.path == province_list %} active {% endif %}"><a  href="{% url 'hod:province' %}">  ولایت  </a></li>
+              <li class="{% if request.path == district or request.path == district_list %} active {% endif %}"><a href="{% url 'hod:district' %}">  ولسوالی</a></li>
+            </ul>
+          </li>
+          {% url 'hod:persone' as persone %}
+          <li class="{% if request.path == persone %} active {% endif %}">
+            <a href="{% url 'hod:persone' %}">
+              
+                 ثبت کردن اشخاص مستحق
+            </a>
+          </li>
+          {% url 'hod:persone_list' as persone_list %}
+          <li class="{% if request.path == persone_list %} active {% endif %}">
+            <a href="{% url 'hod:persone_list' %}">
+              
+                  لیست اشخاص مستحق
+            </a>
+          </li>
+          {% url 'hod:person_wait' as person_wait %}
+          <li class="{% if request.path == person_wait %} active {% endif %}">
+            <a href="{% url 'hod:person_wait' %}">
+                  لیست اشخاص ثبت شده
+                <span id="pnumber" class="float-left badge badge-danger mt-1"></span>
+            </a>
+          </li>
+          {% url 'hod:background' as background %}
+          <li class="{% if request.path == background %} active {% endif %}">
+            <a href="{% url 'hod:background' %}">
+                     تصاویر عمومی
+                <span id="pnumber" class="float-left badge badge-danger mt-1"></span>
+            </a>
+          </li>
+       
+          
+    </ul>
+
+</nav>
+
+{% block custom_js %}
+<script>
+  $(document).ready(function(){
+    var test = 'hello';
+    $.ajax({
+      url : '{% url "hod:persone_count" %}',
+      type : 'POST',
+      data : {test:test}
+    })
+    .done(function(response){
+      var result = response;
+      if(result > 0){
+      $('#pnumber').show();
+        $('#pnumber').html(result);
+      }
+      else{
+        $('#pnumber').hide();
+      }
+    })
+    .fail(function(){
+        alert('خالی است. ')
+    });
+   
+    
+    
+  })
+</script>
+{% endblock custom_js %}
+

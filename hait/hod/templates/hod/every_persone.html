@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% block costum_css %}
+<style>
+    
+</style>
+{% endblock costum_css %}
+{% block content %}
+<!-- main section -->
+
+<div class="container-fluid p-3">
+    <div class="card">
+        <div class="card-body">
+            
+            <div class="d-flex justify-content-around">
+                <div>
+                    <h4 class="card-title"> مشخصات شخص های مستحق</h4>
+                    <h5>نام  : {{persone_obj.first_name}}</h5>
+                    <h5>تخلص :  {{persone_obj.last_name}}</h5>
+                    <h5> ولد : {{persone_obj.father_name}}</h5>
+                    <h5>ولدیت : {{persone_obj.grandfather}}</h5>
+                    <h5>تذکره : {{persone_obj.national_id}}</h5>
+                    <h5>شماره تماس : {{persone_obj.last_name}}</h5>
+                    <h5>شماره : {{persone_obj.id}} </h5>
+                    <th> سکونت اصلی </th>
+                    <p class="card-text">
+                        ولایت : {{persone_obj.main_habitation.province}}, ولسوالی : {{persone_obj.main_habitation.district}},  قریه : {{persone_obj.main_habitation.vallige }}
+                    </p>
+                    <th> سکونت فعلی </th>
+                    <p>
+                        ولایت : {{persone_obj.current_habitation.province}}, ولسوالی : {{persone_obj.current_habitation.district}},  قریه : {{persone_obj.current_habitation.vallige }}
+                    </p>
+                    <h5 class="mb-5">تاریخ : {{persone_obj.date}}  </h5>
+                    {% if persone_obj.code == '1' %}<h5> {{persone_obj.price_width.count}} قلم مواد خوراکی همراهی شخص که مشخصات شان در فوق ذکر گردیده کمک صورت گرفته. قرار ذیل می باشد.</h5>
+                    <table class="table">
+                        <thead>
+                          <tr>
+                            <th>شماره</th>
+                            <th>نام مواد </th>
+                            <th> قیمت موا </th>
+                            <th>وزن مواد </th>
+                            <th> مجموعه </th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                        {% for i in persone_obj.price_width.all %}  
+                          <tr>
+                            <th>{{i.id}}</th>
+                            <td>{{ i.food.name }}</td>
+                            <td>{{ i.price }}</td>
+                            <td>{{ i.width }}</td>
+                            <td>{% widthratio i.price 1 i.width %}</td>
+                          </tr>
+                          {% endfor %}
+                        </tbody>
+                      </table>
+                   
+                    
+                   
+                    
+                    {% endif %}
+                    {% if persone_obj.code == '2' %}<h5>درخواست {{persone_obj.price_number.count}}  قلم مواد پوشاکی همراهی شخص که مشخصات شان در فوق ذکر گردیده کمک صورت گرفته.<br> جنس و مشخصات جنس قرار ذیل می باشد.</h5>
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>شماره</th>
+                          <th>نام مواد </th>
+                          <th> قیمت موا </th>
+                          <th> تعداد </th>
+                          <th> مجموعه </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      {% for i in persone_obj.price_number.all %}  
+                        <tr>
+                          <th>{{i.id}}</th>
+                          <td>{{ i.cloth.name }}</td>
+                          <td>{{ i.price }}</td>
+                          <td>{{ i.number }}</td>
+                          <td>{% widthratio i.price 1 i.number %}</td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                    {% endif %}
+                  {% if persone_obj.code == '3' %}<h5> {{persone_obj.publicwork_price_number.count}}  رقم  تاسیسات همراهی شخص که مشخصات شان در فوق ذکر گردیده کمک صورت گرفته.<br> جنس و مشخصات جنس قرار ذیل می باشد.</h5>
+
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>شماره</th>
+                          <th>نام مواد </th>
+                          <th> هزینه هر تاسیسات </th>
+                          <th> تعداد </th>
+                          <th> مجموعه </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      {% for i in persone_obj.publicwork_price_number.all %}  
+                        <tr>
+                          <th>{{i.id}}</th>
+                          <td>{{ i.publicwork.name }}</td>
+                          <td>{{ i.price }}</td>
+                          <td>{{ i.number }}</td>
+                          <td>{% widthratio i.price 1 i.number %}</td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                    {% endif %}
+                    {% if persone_obj.code == '4' %}<h5> {{persone_obj.promotion_price_number.count}}  رقم ارتقاء ظرفیت همراهی شخص که مشخصات شان در فوق ذکر گردیده کمک صورت گرفته.<br> جنس و مشخصات جنس قرار ذیل می باشد.</h5>
+
+                    <table class="table">
+                      <thead>
+                        <tr>
+                          <th>شماره</th>
+                          <th>نام مواد </th>
+                          <th> هزیته هر ارتقاء </th>
+                          <th> تعداد </th>
+                          <th> مجموعه </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      {% for i in persone_obj.promotion_price_number.all %}  
+                        <tr>
+                          <th>{{i.id}}</th>
+                          <td>{{ i.promotion.name }}</td>
+                          <td>{{ i.price }}</td>
+                          <td>{{ i.number }}</td>
+                          <td>{% widthratio i.price 1 i.number %}</td>
+                        </tr>
+                        {% endfor %}
+                      </tbody>
+                    </table>
+                    {% endif %}
+                </div>
+                <div class="">
+                    <img class="img-fluid" src="{{persone_obj.image}}" alt="" width="250" height="250">
+                </div>
+                
+        </div>
+        <a class="btn btn-outline-success mt-3" href="{% url 'hod:persone_edit' persone_obj.id %}">ویرایش</a>
+        <a class="btn btn-outline-danger mt-3" onclick="persone_delete({{persone_obj.id}})" href="">حذف</a>
+    </div>
+
+    </div>
+  </div>
+  
+
+{% endblock content %}
+
+{% block custom_js %}
+<script>
+    function persone_delete(id){
+        var confirmationButton = confirm(" ایا شما مطمين هستین!!!")
+        if(confirmationButton){
+          var persone_id = id
+          $.ajax({
+            url:'{% url "hod:persone_delete" %}',
+            type:'POST',
+            data:{persone_id:persone_id}
+          })
+        .done(function(response){
+            alert(response)
+            window.location.assign("{% url 'hod:persone_list' %}")
+        })
+        .fail(function(){
+            alert("متاءسفانا با سرور اطالاعات ارسال نشد.")
+        }); 
+    }
+}
+
+</script>
+{% endblock custom_js %}
+

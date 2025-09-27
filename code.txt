@@ -1,0 +1,4 @@
+#pip install virtualenv
+#virtualenv -p python env
+#pip install django
+#django-admin startproject myproject

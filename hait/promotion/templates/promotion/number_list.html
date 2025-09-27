@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container-fluid">
+    <div class="card">
+      <div class="card-header">
+        <div class="d-flex">
+          
+            <div class="">
+                <ul class="nav">
+                    <li class="nav-item  m-1">
+                        <a class="nav-link" href="{% url 'promotion:number' %}">اضافه کردن تعداد جنس جدید</a>
+                    </li>
+                    <li class="nav-item  m-1">
+                        <a class="nav-link" href="{% url 'promotion:number_list' %}"> لیست تعداد جنس ها  </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+         
+            
+            <table class="table table-hover table-striped">
+                <thead>
+                    <tr style="height:10px;">
+                        <th>شماره</th>
+                        <th> وزن  </th>
+                        <th> عمل  </th>
+                      </tr>
+                </thead>
+                <tbody>
+                {% for i  in number %}
+                  <tr>
+                    <td>{{i.id}}</td>
+                    <td>{{i.number}}</td>
+                    <td style="number:250px;">
+                        <a  class="alert" href="number_edit/{{i.id}}">ویرایش</a>
+                        <a  class="alert" onclick="number_delate({{i.id}})" href="#">حذف</a>
+                    </td>
+                    
+                  </tr>
+                  
+                  {% endfor %}
+                  
+                </tbody>
+                
+                  
+               
+              </table> 
+         
+        <div class="card-footer">
+           
+        </div>    
+    </div>
+    
+</div>
+
+
+{% endblock content %}
+{% block custom_js %}
+<script>
+    function number_delate(id){
+        var confirmationButton = confirm(" ایا شما مطمين هستین!!!")
+        if(confirmationButton){
+          var number_id = id
+          $.ajax({
+            url:'{% url "promotion:number_delate" %}',
+            type:'POST',
+            data:{number_id:number_id}
+          })
+          .done(function(response){
+            alert(response)
+            location.reload()
+          })
+          .fail(function(){
+            alert("متاءسفانا با سرور اطالاعات ارسال نشد.")
+          }) 
+    }
+}
+
+</script>
+{% endblock custom_js %}
+
